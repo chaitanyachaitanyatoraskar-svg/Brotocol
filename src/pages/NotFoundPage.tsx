@@ -7,6 +7,7 @@ export const NotFoundPage: React.FC = () => {
   useDocumentMeta({
     title: 'Page Not Found — BROTOCOL',
     description: 'The requested page could not be found on BROTOCOL.',
+    noindex: true,
   });
 
   return (

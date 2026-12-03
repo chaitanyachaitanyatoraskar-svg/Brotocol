@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/services", "destination": "/index.html" },
+    { "source": "/divisions/smart", "destination": "/index.html" },
+    { "source": "/divisions/hospitality", "destination": "/index.html" },
+    { "source": "/divisions/systems", "destination": "/index.html" },
+    { "source": "/products", "destination": "/index.html" },
+    { "source": "/our-work", "destination": "/index.html" },
+    { "source": "/case-studies", "destination": "/index.html" },
+    { "source": "/case-studies/terminal-technologies", "destination": "/index.html" },
+    { "source": "/case-studies/propstudio", "destination": "/index.html" },
+    { "source": "/case-studies/atelier-build", "destination": "/index.html" },
+    { "source": "/case-studies/restaurant-qr-ordering-system", "destination": "/index.html" },
+    { "source": "/case-studies/smart-nfc-google-review-solution", "destination": "/index.html" },
+    { "source": "/case-studies/digital-menu-stand", "destination": "/index.html" },
+    { "source": "/case-studies/custom-business-management-system", "destination": "/index.html" },
+    { "source": "/case-studies/workflow-automation-application", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/insights", "destination": "/index.html" },
+    { "source": "/insights/nfc-and-qr-counter-touchpoints", "destination": "/index.html" },
+    { "source": "/insights/reliable-qr-ordering-in-busy-kitchens", "destination": "/index.html" },
+    { "source": "/insights/when-spreadsheets-need-custom-software", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/terms", "destination": "/index.html" }
+  ]
+}

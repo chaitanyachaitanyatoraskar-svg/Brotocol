@@ -60,7 +60,10 @@ export const siteConfig = {
       (import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined)?.trim() || '',
     newsletterEndpoint:
       (import.meta.env.VITE_NEWSLETTER_ENDPOINT as string | undefined)?.trim() || '',
-    siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() || '',
+    // Production origin used for canonical URLs; VITE_SITE_URL overrides it.
+    siteUrl:
+      (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
+      'https://www.brotocol.co.in',
   },
   navigation: [
     { label: 'Home', to: '/', sectionId: 'top' },
