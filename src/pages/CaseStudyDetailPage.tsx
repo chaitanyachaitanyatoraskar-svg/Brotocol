@@ -18,6 +18,7 @@ export const CaseStudyDetailPage: React.FC = () => {
       ? project.shortDescription
       : 'Requested BROTOCOL project record was not found.',
     canonicalPath: project ? `/case-studies/${project.slug}` : '/our-work',
+    noindex: !project,
   });
 
   if (!project) {
