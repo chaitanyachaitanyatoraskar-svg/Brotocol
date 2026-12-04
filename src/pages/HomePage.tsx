@@ -13,12 +13,7 @@ import { ContactSection } from '@/components/contact/ContactSection';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export const HomePage: React.FC = () => {
-  useDocumentMeta({
-    title: 'BROTOCOL — Technology. Innovation. Automation.',
-    description:
-      'BROTOCOL builds practical digital solutions across Maharashtra and India: smart NFC Google Review cards, digital menu stands, QR restaurant ordering systems, custom software, and workflow automation.',
-    canonicalPath: '/',
-  });
+  useDocumentMeta('/');
 
   return (
     <>

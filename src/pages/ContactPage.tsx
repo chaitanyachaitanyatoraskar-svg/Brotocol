@@ -5,12 +5,7 @@ import { FaqSection } from '@/components/faq/FaqSection';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export const ContactPage: React.FC = () => {
-  useDocumentMeta({
-    title: 'Contact BROTOCOL — Start a Project',
-    description:
-      'Get in touch with BROTOCOL to discuss NFC smart products, QR restaurant ordering systems, custom software, or business workflow automation.',
-    canonicalPath: '/contact',
-  });
+  useDocumentMeta('/contact');
 
   return (
     <>
