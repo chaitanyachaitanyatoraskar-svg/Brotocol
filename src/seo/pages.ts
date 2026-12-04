@@ -45,10 +45,10 @@ export function absoluteUrl(pathOrUrl: string): string {
 }
 
 export const DEFAULT_OG_IMAGE: SeoImage = {
-  url: '/brotocol-favicon.png',
-  width: 512,
-  height: 512,
-  alt: 'BROTOCOL logo',
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'BROTOCOL — Technology. Innovation. Automation. Smart products, hospitality tech and custom software.',
 };
 
 const HOME_CRUMB: BreadcrumbItem = { name: 'Home', path: '/' };
