@@ -134,5 +134,22 @@ for (const { file, html } of outputs) {
   fs.writeFileSync(file, html);
 }
 
+// sitemap.xml: generated from the same registry, so it always matches the
+// prerendered, indexable, self-canonical pages (no noindex, redirects or 404s).
+const sitemapUrls = outputs.map(({ page }) => (page.path === '/' ? `${SITE}/` : `${SITE}${page.path}`));
+for (const { page, html } of outputs) {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  const expected = page.path === '/' ? `${SITE}/` : `${SITE}${page.path}`;
+  if (canonical !== expected) fail(`${page.path} canonical ${canonical} does not match sitemap URL ${expected}`);
+  if (/<meta name="robots" content="[^"]*noindex/.test(html)) fail(`${page.path} is noindex but would be in the sitemap`);
+}
+if (new Set(sitemapUrls).size !== sitemapUrls.length) fail('duplicate sitemap URLs');
+const sitemap =
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  sitemapUrls.map((u) => `  <url>\n    <loc>${u}</loc>\n  </url>\n`).join('') +
+  '</urlset>\n';
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemap);
+
 fs.rmSync(ssrDir, { recursive: true, force: true });
-console.log(`[prerender] wrote ${outputs.length} pages`);
+console.log(`[prerender] wrote ${outputs.length} pages and sitemap.xml (${sitemapUrls.length} URLs)`);
