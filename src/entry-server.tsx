@@ -16,3 +16,7 @@ export function render(url: string): string {
     </React.StrictMode>
   );
 }
+
+// Re-exported so the prerender script uses the exact same SEO data as the app.
+export { getIndexablePages } from './seo/pages';
+export { renderHeadHtml } from './seo/head';
