@@ -64,11 +64,7 @@ const systemsPhases = [
 export const DivisionPage: React.FC<DivisionPageProps> = ({ divisionId }) => {
   const division = divisionsData.find((d) => d.id === divisionId)!;
 
-  useDocumentMeta({
-    title: `${division.name} — BROTOCOL`,
-    description: division.overview,
-    canonicalPath: division.route,
-  });
+  useDocumentMeta(division.route);
 
   const defaultService =
     divisionId === 'smart'

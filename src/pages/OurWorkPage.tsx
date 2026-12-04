@@ -13,12 +13,8 @@ export const OurWorkPage: React.FC<OurWorkPageProps> = ({
 }) => {
   const isCaseStudies = mode === 'case-studies';
 
-  useDocumentMeta({
-    title: `${isCaseStudies ? 'Case Studies' : 'Our Work'} — BROTOCOL`,
-    description:
-      'Explore BROTOCOL product demonstrations and concept architectures across smart NFC products, QR restaurant ordering, and custom business systems.',
-    canonicalPath: isCaseStudies ? '/case-studies' : '/our-work',
-  });
+  // /case-studies permanently redirects here, so both modes share one canonical.
+  useDocumentMeta('/our-work');
 
   return (
     <>

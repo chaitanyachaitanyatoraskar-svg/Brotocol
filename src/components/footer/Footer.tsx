@@ -262,7 +262,7 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/case-studies" className="transition-colors hover:text-[#AFEAEA]">
+                <Link to="/our-work" className="transition-colors hover:text-[#AFEAEA]">
                   Case Studies
                 </Link>
               </li>
@@ -313,7 +313,8 @@ export const Footer: React.FC = () => {
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-[#94A3B8] sm:flex-row sm:px-6 lg:px-8">
-          <p>
+          {/* Year can differ between build time and a later visit; avoid a hydration warning. */}
+          <p suppressHydrationWarning>
             &copy; {currentYear} {siteConfig.brand.name}. {siteConfig.brand.tagline}
           </p>
           <div className="flex flex-wrap items-center gap-5">

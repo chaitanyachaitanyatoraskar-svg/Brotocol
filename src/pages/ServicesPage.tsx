@@ -8,12 +8,7 @@ import { divisionsData } from '@/data/services';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export const ServicesPage: React.FC = () => {
-  useDocumentMeta({
-    title: 'Services & Divisions — BROTOCOL',
-    description:
-      'Explore BROTOCOL Smart, BROTOCOL Hospitality, and BROTOCOL Systems—NFC products, QR restaurant ordering, custom software, and business automation.',
-    canonicalPath: '/services',
-  });
+  useDocumentMeta('/services');
 
   return (
     <>

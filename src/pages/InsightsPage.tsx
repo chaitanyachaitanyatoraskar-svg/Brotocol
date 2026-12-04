@@ -5,6 +5,7 @@ import { SectionEyebrow } from '@/components/common/BrandMark';
 import { FinalCtaBanner } from '@/components/contact/FinalCtaBanner';
 import { insightsData } from '@/data/insights';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { getInsightSeo } from '@/seo/pages';
 
 export const InsightsPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -12,15 +13,7 @@ export const InsightsPage: React.FC = () => {
     ? insightsData.find((item) => item.slug === slug)
     : undefined;
 
-  useDocumentMeta({
-    title: activeArticle
-      ? `${activeArticle.title} — BROTOCOL Insights`
-      : 'Insights & Guides — BROTOCOL',
-    description: activeArticle
-      ? activeArticle.summary
-      : 'Practical technology, NFC, hospitality software, and business automation guides from BROTOCOL.',
-    canonicalPath: activeArticle ? `/insights/${activeArticle.slug}` : '/insights',
-  });
+  useDocumentMeta(activeArticle ? getInsightSeo(activeArticle) : '/insights');
 
   if (slug && activeArticle) {
     return (

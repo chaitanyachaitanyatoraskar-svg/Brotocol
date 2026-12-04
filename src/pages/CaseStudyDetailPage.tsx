@@ -7,19 +7,21 @@ import { SocialIcon } from '@/components/common/SocialIcons';
 import { FinalCtaBanner } from '@/components/contact/FinalCtaBanner';
 import { projectsData } from '@/data/projects';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
+import { getCaseStudySeo } from '@/seo/pages';
 
 export const CaseStudyDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = projectsData.find((p) => p.slug === slug);
 
-  useDocumentMeta({
-    title: project ? `${project.title} — BROTOCOL` : 'Project Not Found — BROTOCOL',
-    description: project
-      ? project.shortDescription
-      : 'Requested BROTOCOL project record was not found.',
-    canonicalPath: project ? `/case-studies/${project.slug}` : '/our-work',
-    noindex: !project,
-  });
+  useDocumentMeta(
+    project
+      ? getCaseStudySeo(project)
+      : {
+          title: 'Project Not Found — BROTOCOL',
+          description: 'Requested BROTOCOL project record was not found.',
+          noindex: true,
+        }
+  );
 
   if (!project) {
     return (

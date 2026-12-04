@@ -15,12 +15,7 @@ const previewMap: Record<string, 'nfc-review' | 'menu-stand' | 'qr-ordering' | '
 };
 
 export const ProductsPage: React.FC = () => {
-  useDocumentMeta({
-    title: 'Products & Platforms — BROTOCOL',
-    description:
-      'Google Review NFC Card, Smart Digital Menu Stand, QR Restaurant Ordering System, and custom business software from BROTOCOL.',
-    canonicalPath: '/products',
-  });
+  useDocumentMeta('/products');
 
   return (
     <>

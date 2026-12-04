@@ -7,12 +7,7 @@ import { FinalCtaBanner } from '@/components/contact/FinalCtaBanner';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 
 export const AboutPage: React.FC = () => {
-  useDocumentMeta({
-    title: 'About BROTOCOL — Technology. Innovation. Automation.',
-    description:
-      'Learn about BROTOCOL, an emerging technology startup in Maharashtra combining smart NFC products, hospitality software, and custom business automation.',
-    canonicalPath: '/about',
-  });
+  useDocumentMeta('/about');
 
   return (
     <>

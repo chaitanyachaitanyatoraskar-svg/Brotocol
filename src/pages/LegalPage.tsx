@@ -9,13 +9,7 @@ interface LegalPageProps {
 export const LegalPage: React.FC<LegalPageProps> = ({ doc }) => {
   const isPrivacy = doc === 'privacy';
 
-  useDocumentMeta({
-    title: `${isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'} — BROTOCOL`,
-    description: isPrivacy
-      ? 'BROTOCOL privacy and personal data handling practices.'
-      : 'General terms and conditions governing BROTOCOL products, software services, and website usage.',
-    canonicalPath: isPrivacy ? '/privacy-policy' : '/terms',
-  });
+  useDocumentMeta(isPrivacy ? '/privacy-policy' : '/terms');
 
   return (
     <section className="bg-white py-16 sm:py-20">
