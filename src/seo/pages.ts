@@ -119,12 +119,6 @@ const staticPages: PageSeo[] = [
     { schemaType: 'CollectionPage' }
   ),
   page(
-    '/case-studies',
-    'Case Studies: Websites, Platforms & Product Demos | BROTOCOL',
-    'Case studies of websites, web platforms and product demonstrations by BROTOCOL, each labelled as a live deployment, web platform, demo or concept project.',
-    { schemaType: 'CollectionPage' }
-  ),
-  page(
     '/about',
     'About BROTOCOL | Technology Startup in Maharashtra, India',
     'BROTOCOL is a technology startup in Maharashtra building smart NFC products, hospitality software and custom business automation. Meet the team behind it.',

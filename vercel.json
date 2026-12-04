@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/case-studies",
+      "destination": "/our-work",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -37,10 +42,6 @@
     {
       "source": "/our-work",
       "destination": "/our-work/index.html"
-    },
-    {
-      "source": "/case-studies",
-      "destination": "/case-studies/index.html"
     },
     {
       "source": "/case-studies/terminal-technologies",

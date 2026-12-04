@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { SiteLayout } from '@/components/layout/SiteLayout';
 import { HomePage } from '@/pages/HomePage';
 import { AboutPage } from '@/pages/AboutPage';
@@ -35,10 +35,8 @@ export const AppRoutes: React.FC = () => {
         />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/our-work" element={<OurWorkPage mode="our-work" />} />
-        <Route
-          path="/case-studies"
-          element={<OurWorkPage mode="case-studies" />}
-        />
+        {/* Mirrors the permanent server redirect in vercel.json. */}
+        <Route path="/case-studies" element={<Navigate to="/our-work" replace />} />
         <Route
           path="/case-studies/:slug"
           element={<CaseStudyDetailPage />}

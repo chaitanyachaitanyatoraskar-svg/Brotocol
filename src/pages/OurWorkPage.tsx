@@ -13,7 +13,8 @@ export const OurWorkPage: React.FC<OurWorkPageProps> = ({
 }) => {
   const isCaseStudies = mode === 'case-studies';
 
-  useDocumentMeta(isCaseStudies ? '/case-studies' : '/our-work');
+  // /case-studies permanently redirects here, so both modes share one canonical.
+  useDocumentMeta('/our-work');
 
   return (
     <>
