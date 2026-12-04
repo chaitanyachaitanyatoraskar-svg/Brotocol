@@ -85,6 +85,50 @@ for (const page of pages) {
   outputs.push({ page, file, html });
 }
 
+// Structured data must parse and carry the required properties.
+const SITE = 'https://www.brotocol.co.in';
+for (const { page, html } of outputs) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  if (blocks.length !== 1) fail(`${page.path} has ${blocks.length} JSON-LD blocks`);
+  let data;
+  try {
+    data = JSON.parse(blocks[0][1]);
+  } catch (error) {
+    fail(`${page.path} JSON-LD does not parse: ${error.message}`);
+  }
+  if (data['@context'] !== 'https://schema.org') fail(`${page.path} JSON-LD @context`);
+  const graph = data['@graph'] ?? [];
+  const byType = (t) => graph.filter((n) => n['@type'] === t);
+  if (byType('Organization').length !== 1 || byType('WebSite').length !== 1) {
+    fail(`${page.path} JSON-LD needs one Organization and one WebSite`);
+  }
+  const webPage = graph.find((n) => String(n['@id']).endsWith('#webpage'));
+  const canonical = page.path === '/' ? `${SITE}/` : `${SITE}${page.path}`;
+  if (!webPage || webPage.url !== canonical) fail(`${page.path} WebPage url must equal canonical ${canonical}`);
+  const urls = JSON.stringify(graph).match(/"(?:url|item|@id)":"[^"]*"/g) ?? [];
+  for (const u of urls) {
+    if (!u.includes(`"${SITE}`)) fail(`${page.path} JSON-LD has a non-canonical URL: ${u}`);
+  }
+  const crumbs = byType('BreadcrumbList');
+  if (page.breadcrumb && crumbs.length !== 1) fail(`${page.path} missing BreadcrumbList`);
+  for (const list of crumbs) {
+    list.itemListElement.forEach((item, i) => {
+      if (item.position !== i + 1 || !item.name || !item.item) fail(`${page.path} invalid breadcrumb item ${i + 1}`);
+    });
+  }
+  const articles = byType('Article');
+  if (Boolean(page.article) !== (articles.length === 1)) fail(`${page.path} Article schema mismatch`);
+  for (const a of articles) {
+    if (!a.headline || a.headline.length > 110 || !a.image?.length || !a.author) {
+      fail(`${page.path} Article needs headline (<=110 chars), image and author`);
+    }
+    if ('datePublished' in a || 'dateModified' in a) fail(`${page.path} Article must not carry unverified dates`);
+  }
+  for (const banned of ['LocalBusiness', 'Product', 'AggregateRating', 'Review']) {
+    if (byType(banned).length) fail(`${page.path} contains ${banned} schema`);
+  }
+}
+
 for (const { file, html } of outputs) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);

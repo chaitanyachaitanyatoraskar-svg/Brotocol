@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { buildHeadTags, type HeadTag } from '@/seo/head';
 import { getPageSeo, type PageSeo } from '@/seo/pages';
+import {
+  buildStructuredData,
+  serializeJsonLd,
+  STRUCTURED_DATA_ID,
+} from '@/seo/structuredData';
 
 /** Metadata for views that must not be indexed (not-found states). */
 interface NoindexMeta {
@@ -60,12 +65,23 @@ export function useDocumentMeta(input: string | PageSeo | NoindexMeta): void {
       }
       robots.setAttribute('content', 'noindex');
       document.querySelector('link[rel="canonical"]')?.remove();
+      document.getElementById(STRUCTURED_DATA_ID)?.remove();
       return () => {
         document.querySelector('meta[name="robots"]')?.remove();
       };
     }
 
-    buildHeadTags(resolved as PageSeo).forEach(upsert);
+    const seo = resolved as PageSeo;
+    buildHeadTags(seo).forEach(upsert);
+
+    let jsonLd = document.getElementById(STRUCTURED_DATA_ID);
+    if (!jsonLd) {
+      jsonLd = document.createElement('script');
+      jsonLd.id = STRUCTURED_DATA_ID;
+      jsonLd.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(jsonLd);
+    }
+    jsonLd.textContent = serializeJsonLd(buildStructuredData(seo));
     return undefined;
     // `resolved` is derived from these primitives; re-run only when they change.
   }, [isNoindex, path, title, description]);

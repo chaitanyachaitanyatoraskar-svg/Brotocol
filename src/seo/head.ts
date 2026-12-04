@@ -1,4 +1,5 @@
 import { absoluteUrl, type PageSeo } from './pages';
+import { buildStructuredData, serializeJsonLd, STRUCTURED_DATA_ID } from './structuredData';
 
 /**
  * Page-specific <head> tags, shared by the prerenderer (serialized to HTML)
@@ -60,5 +61,8 @@ export function renderHeadHtml(seo: PageSeo): string {
         : `<meta ${t.key}="${t.id}" content="${escapeAttr(t.content)}" />`
     );
   }
+  lines.push(
+    `<script type="application/ld+json" id="${STRUCTURED_DATA_ID}">${serializeJsonLd(buildStructuredData(seo))}</script>`
+  );
   return lines.join('\n    ');
 }

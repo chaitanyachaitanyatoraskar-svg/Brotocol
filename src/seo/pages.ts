@@ -33,8 +33,8 @@ export interface PageSeo {
   schemaType: PageSchemaType;
   /** Breadcrumb trail for detail pages, starting at Home. */
   breadcrumb?: BreadcrumbItem[];
-  /** Present for genuine articles only. */
-  article?: { section: string };
+  /** Present for genuine articles only (no publication dates are available). */
+  article?: { headline: string; section: string };
 }
 
 export const SITE_URL = siteConfig.integrations.siteUrl.replace(/\/$/, '');
@@ -192,7 +192,7 @@ export function getInsightSeo(article: InsightArticle): PageSeo {
   return page(path, insightTitles[article.slug] ?? `${article.title} | BROTOCOL Insights`, article.summary, {
     ogType: 'article',
     breadcrumb: [HOME_CRUMB, { name: 'Insights', path: '/insights' }, { name: article.title, path }],
-    article: { section: article.category },
+    article: { headline: article.title, section: article.category },
   });
 }
 
