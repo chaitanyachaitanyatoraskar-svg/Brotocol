@@ -43,6 +43,20 @@ for (const field of ['path', 'title', 'description']) {
   }
 }
 
+// vercel.json must expose exactly the prerendered routes (Priority 1: only known
+// routes resolve; everything else falls through to the static 404 page).
+const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const rewrites = new Map((vercel.rewrites ?? []).map((r) => [r.source, r.destination]));
+for (const page of pages) {
+  if (page.path === '/') continue;
+  const destination = rewrites.get(page.path);
+  if (destination !== `${page.path}/index.html`) {
+    fail(`vercel.json rewrite for ${page.path} should point to ${page.path}/index.html (found ${destination ?? 'none'})`);
+  }
+  rewrites.delete(page.path);
+}
+if (rewrites.size > 0) fail(`vercel.json rewrites without a prerendered page: ${[...rewrites.keys()].join(', ')}`);
+
 const outputs = [];
 for (const page of pages) {
   if (page.path !== '/' && (page.path.endsWith('/') || !page.path.startsWith('/'))) {
